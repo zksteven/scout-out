@@ -9,7 +9,6 @@ import type { User, UserPreferences } from '@/lib/supabase/types';
 
 export default function SettingsPage() {
   const router = useRouter();
-  const supabase = createClient();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [profile, setProfile] = useState<User | null>(null);
@@ -26,6 +25,7 @@ export default function SettingsPage() {
 
   useEffect(() => {
     async function load() {
+      const supabase = createClient();
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) {
         router.push('/auth/login?redirect=/settings');
@@ -50,7 +50,7 @@ export default function SettingsPage() {
       setLoading(false);
     }
     load();
-  }, [supabase, router]);
+  }, [router]);
 
   async function handleSave() {
     setSaving(true);
