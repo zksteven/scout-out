@@ -12,6 +12,9 @@ export default defineConfig({
     baseURL: 'http://localhost:3000',
     trace: 'on-first-retry',
     screenshot: 'on',
+    // Use the system Chrome install so the suite runs without downloading
+    // Playwright's own browser build.
+    channel: 'chrome',
   },
   projects: [
     {
@@ -19,8 +22,10 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
     {
+      // Chromium-based mobile device so the system Chrome channel works for
+      // both projects (iPhone devices require a WebKit download).
       name: 'mobile',
-      use: { ...devices['iPhone 14'] },
+      use: { ...devices['Pixel 7'] },
     },
   ],
   webServer: {

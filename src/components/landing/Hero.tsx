@@ -1,93 +1,95 @@
-import Link from 'next/link';
+import WaitlistForm from './WaitlistForm';
 
 export default function Hero() {
   return (
-    <section className="px-4 pt-16 pb-20 md:pt-24 md:pb-28 bg-cream">
-      <div className="max-w-3xl mx-auto text-center">
-        {/* Eyebrow label */}
-        <p className="text-amber font-semibold text-sm tracking-wide uppercase mb-6">
-          Personalized · Weekly · Local
-        </p>
+    <section id="waitlist" className="relative px-4 pt-14 pb-20 md:pt-20 md:pb-28 bg-paper overflow-hidden">
+      {/* Topographic contour backdrop */}
+      <svg
+        className="absolute inset-0 w-full h-full opacity-40 pointer-events-none"
+        viewBox="0 0 1200 600"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <g fill="none" stroke="#D8CEB4" strokeWidth="1.5">
+          <path d="M-40,520 C240,400 420,560 720,440 S1140,330 1260,390" />
+          <path d="M-40,440 C210,310 450,470 750,350 S1110,250 1260,300" />
+          <path d="M-40,360 C180,220 480,390 780,260 S1080,170 1260,215" />
+          <path d="M-40,280 C165,140 510,310 810,175 S1050,95 1260,140" />
+          <path d="M-40,200 C150,70 540,230 840,95 S1020,25 1260,70" />
+        </g>
+      </svg>
 
-        {/* Headline */}
-        <h1
-          className="text-5xl md:text-6xl lg:text-7xl text-charcoal leading-tight mb-6"
-          style={{ fontFamily: 'var(--font-playfair), Georgia, serif', fontWeight: 700 }}
-        >
-          Your city, curated.{' '}
-          <span style={{ color: '#2D5A27' }}>Delivered every week.</span>
+      <div className="relative max-w-3xl mx-auto text-center">
+        <span className="inline-block border-2 border-clay text-clay rounded-md px-3 py-1 text-[11px] font-bold tracking-[0.22em] uppercase -rotate-2 bg-paper/85">
+          Scouted &amp; verified · by AI
+        </span>
+
+        <h1 className="display text-5xl md:text-6xl lg:text-7xl text-pine mt-6 mb-5">
+          Know your city like a <span className="text-clay">local legend</span>
         </h1>
 
-        {/* Subheadline */}
-        <p className="text-lg md:text-xl text-warm-gray max-w-2xl mx-auto leading-relaxed mb-10">
-          Stop scrolling through event listings. Tell us what you love, and we&apos;ll
-          send you a short, curated email every week with the best things happening near you.
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-4">
-          <Link
-            href="/onboard"
-            className="w-full sm:w-auto px-8 py-3.5 bg-amber text-white rounded-lg font-semibold text-lg hover:bg-amber-dark transition-colors text-center"
-          >
-            Start Your Free Trial
-          </Link>
-          <a
-            href="#how-it-works"
-            className="w-full sm:w-auto px-8 py-3.5 border border-warm-border text-charcoal rounded-lg font-semibold text-lg hover:bg-warm-muted transition-colors text-center"
-          >
-            See How It Works
-          </a>
+        <div className="flex items-center gap-3 max-w-xs mx-auto mb-6" aria-hidden="true">
+          <span className="flex-1 h-0.5 bg-pine" />
+          <span className="w-2 h-2 bg-marigold rotate-45" />
+          <span className="flex-1 h-0.5 bg-pine" />
         </div>
-        <p className="text-sm text-warm-gray mb-14">
-          14-day free trial. No credit card required.
+
+        <p className="notes text-lg md:text-xl text-pine/80 max-w-2xl mx-auto leading-relaxed mb-9">
+          Every week our AI Scout reads every event listing in Minneapolis, keeps
+          the few actually worth your evening — and sends you the field notes.
+          We scout the sources so you can get out.
         </p>
 
-        {/* Mock email preview */}
-        <div className="relative max-w-md mx-auto">
-          {/* Subtle background card for depth */}
-          <div className="absolute inset-0 translate-y-2 translate-x-2 rounded-xl bg-warm-border opacity-50" />
-          <div className="relative bg-white border border-warm-border rounded-xl shadow-md text-left overflow-hidden">
-            {/* Email chrome header */}
-            <div className="px-5 py-3 border-b border-warm-border bg-warm-muted">
-              <p className="text-xs text-warm-gray">
-                <span className="font-semibold text-charcoal">From:</span> Scout Out &lt;hello@scoutout.co&gt;
-              </p>
-              <p className="text-xs text-warm-gray mt-0.5">
-                <span className="font-semibold text-charcoal">Subject:</span> This week in Austin 🗺️
+        <div className="flex justify-center mb-4">
+          <WaitlistForm variant="light" />
+        </div>
+        <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-ink-soft mb-14">
+          First territory: Minneapolis · Free while we scout
+        </p>
+
+        {/* Sample field notes email */}
+        <div className="relative max-w-md mx-auto text-left">
+          <div className="absolute inset-0 translate-y-2 translate-x-2 rounded-lg bg-trail opacity-60" />
+          <div className="relative bg-paper border-2 border-pine rounded-lg overflow-hidden">
+            <div className="px-5 py-3 bg-pine">
+              <p className="display text-paper text-lg tracking-[0.06em] flex items-baseline justify-between">
+                Field Notes <span className="text-marigold text-sm">№ 1 · Minneapolis</span>
               </p>
             </div>
-            {/* Email body */}
-            <div className="px-5 py-5 text-sm text-charcoal leading-relaxed">
-              <p className="text-warm-gray mb-4">
-                Hey Sarah! Here&apos;s what caught my eye for you this week:
+            <div className="px-5 py-5 text-sm text-pine-deep">
+              <p className="text-[10.5px] font-bold tracking-[0.16em] uppercase text-ink-soft mb-3">
+                Week of July 11 · Conditions: perfect patio weather
+              </p>
+              <p className="notes mb-4">
+                Hey Sarah — I read 412 listings this week. These three made the cut:
               </p>
               <div className="space-y-4">
                 <div className="flex gap-3">
-                  <span className="text-lg leading-none mt-0.5">🎵</span>
+                  <span className="display flex-none w-8 h-8 rounded-full border-2 border-pine bg-marigold flex items-center justify-center text-sm">1</span>
                   <div>
-                    <p className="font-semibold text-charcoal">Eliza McLaughlin Quartet</p>
-                    <p className="text-warm-gray text-xs mt-0.5">Saxon Pub · Fri 8pm · Jazz · $12 at door</p>
+                    <p className="font-bold">Eliza McLaughlin Quartet</p>
+                    <p className="text-xs text-ink-soft mt-0.5">Icehouse · Fri 8pm · Jazz · $15</p>
+                    <p className="notes text-[13px] mt-1">
+                      <span className="font-sans text-[10px] font-bold tracking-[0.14em] text-clay">WORTH IT — </span>
+                      small room, big sound. You starred two jazz nights last month; this beats both.
+                    </p>
                   </div>
                 </div>
                 <div className="flex gap-3">
-                  <span className="text-lg leading-none mt-0.5">🌿</span>
+                  <span className="display flex-none w-8 h-8 rounded-full border-2 border-pine bg-marigold flex items-center justify-center text-sm">2</span>
                   <div>
-                    <p className="font-semibold text-charcoal">Barton Creek Cleanup + Social</p>
-                    <p className="text-warm-gray text-xs mt-0.5">Barton Creek · Sat 9am · Outdoor · Free</p>
-                  </div>
-                </div>
-                <div className="flex gap-3">
-                  <span className="text-lg leading-none mt-0.5">🍽️</span>
-                  <div>
-                    <p className="font-semibold text-charcoal">La Lumière Pop-up Dinner</p>
-                    <p className="text-warm-gray text-xs mt-0.5">East Austin · Sun 7pm · French-Cajun · $65</p>
+                    <p className="font-bold">Loppet Trail Loop + Bonfire</p>
+                    <p className="text-xs text-ink-soft mt-0.5">Theodore Wirth · Sat 7pm · Outdoor · Free</p>
+                    <p className="notes text-[13px] mt-1">
+                      <span className="font-sans text-[10px] font-bold tracking-[0.14em] text-clay">WORTH IT — </span>
+                      the once-a-summer kind of night you&apos;ll still mention in October.
+                    </p>
                   </div>
                 </div>
               </div>
-              <p className="mt-5 text-warm-gray border-t border-warm-border pt-4">
-                Enjoy the weekend!<br />
-                <span className="text-charcoal font-medium">— Scout Out</span>
+              <p className="notes italic mt-5 pt-4 border-t border-trail">
+                Get out there,<br />
+                <span className="not-italic font-bold">— your AI Scout</span>
               </p>
             </div>
           </div>
