@@ -21,22 +21,17 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'),
   title: "Scout Out — Your city, freshly scouted",
   description:
     "Every week our AI Scout reads every event listing in your city and sends you the few actually worth your evening. We scout the sources so you can get out.",
+  // Twitter card fields are inherited from openGraph by Next.js.
   openGraph: {
-    title: "Scout Out — Your city, freshly scouted",
     description:
       "Every week our AI Scout reads every event listing in your city and sends you the few actually worth your evening.",
     siteName: "Scout Out",
     type: "website",
     locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Scout Out — Your city, freshly scouted",
-    description:
-      "Every week our AI Scout reads every event listing in your city and sends you the few actually worth your evening.",
   },
 };
 

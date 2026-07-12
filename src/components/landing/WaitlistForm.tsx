@@ -8,6 +8,7 @@ type Status = 'idle' | 'loading' | 'done' | 'already' | 'error';
 export default function WaitlistForm({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
   const [email, setEmail] = useState('');
   const [metro, setMetro] = useState('');
+  const [company, setCompany] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
 
@@ -19,7 +20,7 @@ export default function WaitlistForm({ variant = 'light' }: { variant?: 'light' 
       const res = await fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, metro: metro || null, company: '' }),
+        body: JSON.stringify({ email, metro: metro || null, company }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -88,6 +89,8 @@ export default function WaitlistForm({ variant = 'light' }: { variant?: 'light' 
         <input
           type="text"
           name="company"
+          value={company}
+          onChange={(e) => setCompany(e.target.value)}
           tabIndex={-1}
           autoComplete="off"
           aria-hidden="true"

@@ -7,6 +7,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
+    if (!body || typeof body !== 'object') {
+      return NextResponse.json({ error: 'That email doesn’t look right — mind checking it?' }, { status: 400 });
+    }
     const { email, metro, company } = body;
 
     // Honeypot: real users never fill this hidden field.

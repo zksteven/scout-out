@@ -12,9 +12,9 @@ export default defineConfig({
     baseURL: 'http://localhost:3000',
     trace: 'on-first-retry',
     screenshot: 'on',
-    // Use the system Chrome install so the suite runs without downloading
-    // Playwright's own browser build.
-    channel: 'chrome',
+    // Locally, use the system Chrome install so the suite runs without
+    // downloading Playwright's own browser build. CI uses bundled Chromium.
+    ...(process.env.CI ? {} : { channel: 'chrome' as const }),
   },
   projects: [
     {
