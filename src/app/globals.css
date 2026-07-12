@@ -1,28 +1,45 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FAF7F2;
-  --foreground: #1C1A17;
+  --background: #F4EFE2;
+  --foreground: #232B20;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', Arial, sans-serif;
-  --font-serif: var(--font-playfair), 'Playfair Display', Georgia, serif;
-  --color-cream: #FAF7F2;
-  --color-forest: #2D5A27;
-  --color-forest-dark: #1F3F1B;
-  --color-amber: #C8660D;
-  --color-amber-dark: #A8540A;
-  --color-charcoal: #1C1A17;
-  --color-warm-gray: #5C5650;
-  --color-warm-muted: #F0E9DF;
-  --color-warm-border: #DDD5C8;
+  --font-serif: var(--font-lora), 'Lora', Georgia, serif;
+  --font-display: var(--font-oswald), 'Oswald', 'Arial Narrow', sans-serif;
+
+  /* Field Notes palette */
+  --color-paper: #F4EFE2;
+  --color-paper-deep: #EAE2CD;
+  --color-pine: #2E3A2C;
+  --color-pine-deep: #232B20;
+  --color-marigold: #E0A426;
+  --color-clay: #B5502A;
+  --color-clay-deep: #9A431F;
+  --color-ink-soft: #6B7160;
+  --color-trail: #D8CEB4;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Poster display headings: condensed caps, tight leading */
+.display {
+  font-family: var(--font-display), 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: 0.015em;
+}
+
+/* Field-note body passages: bookish serif */
+.notes {
+  font-family: var(--font-serif), Georgia, serif;
 }

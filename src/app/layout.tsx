@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Oswald, Lora, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const oswald = Oswald({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-oswald",
+  display: "swap",
+});
+
+const lora = Lora({
+  subsets: ["latin"],
+  variable: "--font-lora",
   display: "swap",
 });
 
@@ -15,8 +21,18 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Scout Out — Your Personal Events Scout",
-  description: "Get a curated weekly email with handpicked local events based on your interests. Your personal events scout, delivered weekly.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'),
+  title: "Scout Out — Your city, freshly scouted",
+  description:
+    "Every week our AI Scout reads every event listing in your city and sends you the few actually worth your evening. We scout the sources so you can get out.",
+  // Twitter card fields are inherited from openGraph by Next.js.
+  openGraph: {
+    description:
+      "Every week our AI Scout reads every event listing in your city and sends you the few actually worth your evening.",
+    siteName: "Scout Out",
+    type: "website",
+    locale: "en_US",
+  },
 };
 
 export default function RootLayout({
@@ -25,7 +41,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${jakarta.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${oswald.variable} ${lora.variable} ${jakarta.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

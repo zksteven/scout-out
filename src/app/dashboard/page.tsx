@@ -35,8 +35,11 @@ export default async function DashboardPage() {
     );
   }
 
+  // Server component renders once per request, so reading the clock is safe here.
+  // eslint-disable-next-line react-hooks/purity
+  const now = Date.now();
   const trialDaysLeft = profile.trial_ends_at
-    ? Math.max(0, Math.ceil((new Date(profile.trial_ends_at).getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
+    ? Math.max(0, Math.ceil((new Date(profile.trial_ends_at).getTime() - now) / (1000 * 60 * 60 * 24)))
     : 0;
 
   return (

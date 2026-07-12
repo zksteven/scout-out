@@ -23,7 +23,7 @@ export default function CategoriesStep({
   function toggleCategory(key: string) {
     const isSelected = selectedCategories.includes(key);
     let newCategories: string[];
-    let newSubcategories = { ...selectedSubcategories };
+    const newSubcategories = { ...selectedSubcategories };
 
     if (isSelected) {
       newCategories = selectedCategories.filter((c) => c !== key);
