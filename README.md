@@ -105,6 +105,38 @@ npm run start        # Start production server
 npm run test:e2e     # Run Playwright e2e tests
 ```
 
+## Weekly Pipeline Schedule
+
+The scrape and send jobs are Vercel Cron jobs defined in `vercel.json`.
+Schedules use standard cron syntax **in UTC** (Vercel does not honor DST, so
+Central Time drifts one hour between summer and winter — pick a time where
+that doesn't matter):
+
+```json
+{
+  "crons": [
+    { "path": "/api/scrape/trigger", "schedule": "0 11 * * 3" },
+    { "path": "/api/curation/run", "schedule": "0 12 * * 4" }
+  ]
+}
+```
+
+Current schedule: scrape Wednesdays 11:00 UTC (6am CDT), curate + send
+Thursdays 12:00 UTC (7am CDT).
+
+The day-of-week field is the last number: `0` = Sunday … `6` = Saturday.
+To move the email to Friday morning, change the second entry to `0 12 * * 5`.
+Keep the scrape at least a few hours before the send so the events pool is
+fresh. Changes take effect on the next deploy.
+
+Both endpoints also accept manual runs (useful for the POC):
+
+```bash
+curl -X POST https://<host>/api/scrape/trigger -H "Authorization: Bearer $CRON_SECRET"
+curl -X POST https://<host>/api/curation/run   -H "Authorization: Bearer $CRON_SECRET" \
+  -H "Content-Type: application/json" -d '{"dryRun": true}'   # curate without sending
+```
+
 ## E2E Testing
 
 Playwright tests capture screenshots at mobile and desktop viewports:

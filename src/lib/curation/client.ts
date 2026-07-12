@@ -14,6 +14,11 @@ export interface CurationResult {
 
 const CURATION_MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5';
 
+// Weekly email capacity. The prompt treats these as ceilings, not quotas —
+// the Scout sends fewer when fewer clear the bar. Tune after POC feedback.
+export const MAX_THIS_WEEKEND = 6;
+export const MAX_COMING_UP = 4;
+
 const CURATION_TOOL: Anthropic.Tool = {
   name: 'submit_curation',
   description: 'Submit the final curated event selection for this member.',
@@ -22,7 +27,7 @@ const CURATION_TOOL: Anthropic.Tool = {
     properties: {
       thisWeekend: {
         type: 'array',
-        description: 'Events happening within the next 4 days. At most 3.',
+        description: `Events happening within the next 4 days. At most ${MAX_THIS_WEEKEND}.`,
         items: {
           type: 'object',
           properties: {
@@ -38,7 +43,7 @@ const CURATION_TOOL: Anthropic.Tool = {
       },
       comingUp: {
         type: 'array',
-        description: 'Events further out worth planning for. At most 2.',
+        description: `Events further out worth planning for. At most ${MAX_COMING_UP}.`,
         items: {
           type: 'object',
           properties: {
@@ -120,9 +125,10 @@ ${describePreferences(preferences)}
 Candidate events (one per line):
 ${eventsPool.map(describeEvent).join('\n')}
 
-Select AT MOST 3 events for "thisWeekend" (within 4 days of today) and AT MOST 2 for "comingUp" (further out). Fewer is fine — an empty week beats a mediocre pick. Rules:
+Select AT MOST ${MAX_THIS_WEEKEND} events for "thisWeekend" (within 4 days of today) and AT MOST ${MAX_COMING_UP} for "comingUp" (further out). These are ceilings, not quotas — only include events that clear the bar, and fewer beats mediocre padding. Rules:
 - Only choose events that genuinely fit this member's interests and how they go out. A great event that doesn't fit them is a wrong answer.
-- Diversity beats repetition: avoid three picks from the same category unless the member only has one interest.
+- Spread picks across the member's interests; don't let one category crowd out the rest unless they only have one interest.
+- Order each list best-first — the top find should be the one you'd lead with.
 - match_reason: one warm, specific sentence in first person addressed to the member ("you"). You are an AI — never claim firsthand experience ("I went", "I loved it"). Ground claims in the listing or attribute them ("the listing calls it...", "regulars rate...").
 
 Submit via the submit_curation tool.`;
@@ -145,26 +151,41 @@ Submit via the submit_curation tool.`;
 
   const eventsById = new Map(eventsPool.map((e) => [e.id, e]));
   const parsed = toolUse.input as {
-    thisWeekend?: Array<{ event_id: string; match_reason: string }>;
-    comingUp?: Array<{ event_id: string; match_reason: string }>;
+    thisWeekend?: unknown;
+    comingUp?: unknown;
+  };
+
+  // Models occasionally return an array field as a JSON-encoded string —
+  // coerce defensively rather than crash the member's whole curation.
+  const toPicks = (value: unknown): Array<{ event_id: string; match_reason: string }> => {
+    let candidate = value;
+    if (typeof candidate === 'string') {
+      try {
+        candidate = JSON.parse(candidate);
+      } catch {
+        return [];
+      }
+    }
+    if (!Array.isArray(candidate)) return [];
+    return candidate.filter(
+      (p): p is { event_id: string; match_reason: string } =>
+        !!p && typeof p === 'object' && typeof (p as { event_id?: unknown }).event_id === 'string'
+    );
   };
 
   // An event may appear only once across both lists, whatever the model says.
   const seen = new Set<string>();
-  const resolve = (
-    picks: Array<{ event_id: string; match_reason: string }> | undefined,
-    cap: number
-  ): CuratedEvent[] =>
-    (picks ?? [])
+  const resolve = (value: unknown, cap: number): CuratedEvent[] =>
+    toPicks(value)
       .filter((p) => eventsById.has(p.event_id) && !seen.has(p.event_id) && seen.add(p.event_id))
       .slice(0, cap)
       .map((p) => ({
         ...eventsById.get(p.event_id)!,
-        matchReason: p.match_reason?.trim() || '',
+        matchReason: typeof p.match_reason === 'string' ? p.match_reason.trim() : '',
       }));
 
   return {
-    thisWeekend: resolve(parsed.thisWeekend, 3),
-    comingUp: resolve(parsed.comingUp, 2),
+    thisWeekend: resolve(parsed.thisWeekend, MAX_THIS_WEEKEND),
+    comingUp: resolve(parsed.comingUp, MAX_COMING_UP),
   };
 }
