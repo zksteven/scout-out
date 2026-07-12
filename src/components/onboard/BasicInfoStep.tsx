@@ -20,13 +20,13 @@ export default function BasicInfoStep({ data, onChange, onNext }: Props) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Let&apos;s get to know you</h2>
-        <p className="mt-2 text-gray-600">We&apos;ll use this to personalize your experience.</p>
+        <h2 className="display text-3xl md:text-4xl text-pine">Let&apos;s get to know you</h2>
+        <p className="mt-2 text-ink-soft">Your AI Scout uses this to know where to look — and what for.</p>
       </div>
 
       <div className="space-y-4">
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="name" className="block text-sm font-medium text-pine mb-1">
             Your name
           </label>
           <input
@@ -35,12 +35,12 @@ export default function BasicInfoStep({ data, onChange, onNext }: Props) {
             value={data.name}
             onChange={(e) => onChange({ ...data, name: e.target.value })}
             placeholder="First Last"
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-base"
+            className="w-full px-4 py-3 border border-trail rounded-lg focus:ring-2 focus:ring-clay focus:border-transparent outline-none text-base"
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="email" className="block text-sm font-medium text-pine mb-1">
             Email address
           </label>
           <input
@@ -49,19 +49,19 @@ export default function BasicInfoStep({ data, onChange, onNext }: Props) {
             value={data.email}
             onChange={(e) => onChange({ ...data, email: e.target.value })}
             placeholder="you@example.com"
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-base"
+            className="w-full px-4 py-3 border border-trail rounded-lg focus:ring-2 focus:ring-clay focus:border-transparent outline-none text-base"
           />
         </div>
 
         <div>
-          <label htmlFor="metro" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="metro" className="block text-sm font-medium text-pine mb-1">
             Your metro area
           </label>
           <select
             id="metro"
             value={data.location_metro}
             onChange={(e) => onChange({ ...data, location_metro: e.target.value })}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-base bg-white"
+            className="w-full px-4 py-3 border border-trail rounded-lg focus:ring-2 focus:ring-clay focus:border-transparent outline-none text-base bg-white"
           >
             <option value="">Select your city</option>
             {METRO_AREAS.map((metro) => (
@@ -76,7 +76,7 @@ export default function BasicInfoStep({ data, onChange, onNext }: Props) {
       <button
         onClick={onNext}
         disabled={!isValid}
-        className="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        className="w-full py-3 bg-clay text-white rounded-lg font-semibold hover:bg-clay-deep disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
       >
         Continue
       </button>

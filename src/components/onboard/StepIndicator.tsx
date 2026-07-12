@@ -16,10 +16,10 @@ export default function StepIndicator({ currentStep }: { currentStep: number }) 
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-clay text-white'
                     : isCompleted
-                    ? 'bg-blue-100 text-blue-600'
-                    : 'bg-gray-100 text-gray-400'
+                    ? 'bg-marigold/30 text-clay'
+                    : 'bg-paper-deep text-ink-soft'
                 }`}
               >
                 {isCompleted ? (
@@ -32,7 +32,7 @@ export default function StepIndicator({ currentStep }: { currentStep: number }) 
               </div>
               <span
                 className={`text-xs mt-1 hidden sm:block ${
-                  isActive ? 'text-blue-600 font-medium' : 'text-gray-400'
+                  isActive ? 'text-clay font-medium' : 'text-ink-soft'
                 }`}
               >
                 {label}
@@ -41,7 +41,7 @@ export default function StepIndicator({ currentStep }: { currentStep: number }) 
             {i < stepLabels.length - 1 && (
               <div
                 className={`w-6 md:w-12 h-0.5 ${
-                  isCompleted ? 'bg-blue-200' : 'bg-gray-200'
+                  isCompleted ? 'bg-marigold' : 'bg-paper-deep'
                 }`}
               />
             )}

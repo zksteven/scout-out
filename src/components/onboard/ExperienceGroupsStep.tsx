@@ -21,9 +21,9 @@ export default function ExperienceGroupsStep({ selected, onChange, onNext, onBac
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Who are you going with?</h2>
-        <p className="mt-2 text-gray-600">
-          Select all that apply. This helps us find the right vibe.
+        <h2 className="display text-3xl md:text-4xl text-pine">Who are you going with?</h2>
+        <p className="mt-2 text-ink-soft">
+          Select all that apply — your Scout matches the vibe, not just the category.
         </p>
       </div>
 
@@ -36,14 +36,14 @@ export default function ExperienceGroupsStep({ selected, onChange, onNext, onBac
               onClick={() => toggle(group.id)}
               className={`w-full p-4 rounded-xl border-2 text-left transition-all ${
                 isSelected
-                  ? 'border-blue-500 bg-blue-50'
-                  : 'border-gray-200 hover:border-gray-300 bg-white'
+                  ? 'border-pine bg-paper-deep'
+                  : 'border-trail hover:border-trail bg-white'
               }`}
             >
-              <p className={`font-semibold ${isSelected ? 'text-blue-700' : 'text-gray-900'}`}>
+              <p className={`font-semibold ${isSelected ? 'text-clay-deep' : 'text-pine-deep'}`}>
                 {group.label}
               </p>
-              <p className="text-sm text-gray-500 mt-0.5">{group.description}</p>
+              <p className="text-sm text-ink-soft mt-0.5">{group.description}</p>
             </button>
           );
         })}
@@ -52,14 +52,14 @@ export default function ExperienceGroupsStep({ selected, onChange, onNext, onBac
       <div className="flex gap-3">
         <button
           onClick={onBack}
-          className="flex-1 py-3 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors"
+          className="flex-1 py-3 border border-trail text-pine rounded-lg font-semibold hover:bg-paper transition-colors"
         >
           Back
         </button>
         <button
           onClick={onNext}
           disabled={selected.length === 0}
-          className="flex-1 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="flex-1 py-3 bg-clay text-white rounded-lg font-semibold hover:bg-clay-deep disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           Continue
         </button>

@@ -52,8 +52,8 @@ export default function CategoriesStep({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900">What are you into?</h2>
-        <p className="mt-2 text-gray-600">
+        <h2 className="display text-3xl md:text-4xl text-pine">What are you into?</h2>
+        <p className="mt-2 text-ink-soft">
           Pick categories that interest you. Tap to expand and choose specifics.
         </p>
       </div>
@@ -77,16 +77,16 @@ export default function CategoriesStep({
                 }}
                 className={`w-full p-4 rounded-xl border-2 text-left transition-all ${
                   isSelected
-                    ? 'border-blue-500 bg-blue-50'
-                    : 'border-gray-200 hover:border-gray-300 bg-white'
+                    ? 'border-pine bg-paper-deep'
+                    : 'border-trail hover:border-trail bg-white'
                 }`}
               >
                 <span className="text-2xl">{cat.icon}</span>
-                <p className={`mt-1 font-medium text-sm ${isSelected ? 'text-blue-700' : 'text-gray-900'}`}>
+                <p className={`mt-1 font-medium text-sm ${isSelected ? 'text-clay-deep' : 'text-pine-deep'}`}>
                   {cat.label}
                 </p>
                 {isSelected && (
-                  <p className="text-xs text-blue-500 mt-0.5">
+                  <p className="text-xs text-clay mt-0.5">
                     {selectedSubcategories[key]?.length || 0} selected
                   </p>
                 )}
@@ -98,8 +98,8 @@ export default function CategoriesStep({
 
       {/* Subcategory expansion */}
       {expandedCategory && selectedCategories.includes(expandedCategory) && (
-        <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
-          <p className="text-sm font-medium text-gray-700 mb-3">
+        <div className="bg-paper rounded-xl p-4 border border-trail">
+          <p className="text-sm font-medium text-pine mb-3">
             What kind of {CATEGORIES[expandedCategory].label.toLowerCase()}?
           </p>
           <div className="flex flex-wrap gap-2">
@@ -111,8 +111,8 @@ export default function CategoriesStep({
                   onClick={() => toggleSubcategory(expandedCategory, sub)}
                   className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
                     isSubSelected
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-white border border-gray-300 text-gray-700 hover:border-blue-300'
+                      ? 'bg-clay text-white'
+                      : 'bg-white border border-trail text-pine hover:border-marigold'
                   }`}
                 >
                   {sub}
@@ -126,14 +126,14 @@ export default function CategoriesStep({
       <div className="flex gap-3">
         <button
           onClick={onBack}
-          className="flex-1 py-3 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors"
+          className="flex-1 py-3 border border-trail text-pine rounded-lg font-semibold hover:bg-paper transition-colors"
         >
           Back
         </button>
         <button
           onClick={onNext}
           disabled={selectedCategories.length === 0}
-          className="flex-1 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="flex-1 py-3 bg-clay text-white rounded-lg font-semibold hover:bg-clay-deep disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           Continue
         </button>
