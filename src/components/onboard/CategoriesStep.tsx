@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CATEGORIES } from '@/lib/constants/categories';
+import { CATEGORIES, INTEREST_CATEGORIES } from '@/lib/constants/categories';
 
 interface Props {
   selectedCategories: string[];
@@ -59,7 +59,7 @@ export default function CategoriesStep({
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        {Object.entries(CATEGORIES).map(([key, cat]) => {
+        {Object.entries(INTEREST_CATEGORIES).map(([key, cat]) => {
           const isSelected = selectedCategories.includes(key);
           const isExpanded = expandedCategory === key;
 

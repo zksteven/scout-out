@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
-import { CATEGORIES, EXPERIENCE_GROUPS, METRO_AREAS } from '@/lib/constants/categories';
+import { INTEREST_CATEGORIES, EXPERIENCE_GROUPS, METRO_AREAS } from '@/lib/constants/categories';
 import type { User, UserPreferences } from '@/lib/supabase/types';
 
 export default function SettingsPage() {
@@ -163,7 +163,7 @@ export default function SettingsPage() {
           <div className="bg-white rounded-xl border border-trail p-4 md:p-6">
             <h2 className="text-lg font-semibold text-pine-deep mb-4">Interests</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-              {Object.entries(CATEGORIES).map(([key, cat]) => {
+              {Object.entries(INTEREST_CATEGORIES).map(([key, cat]) => {
                 const selected = categories.includes(key);
                 return (
                   <button

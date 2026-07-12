@@ -49,6 +49,16 @@ export const CATEGORIES: Record<string, CategoryDefinition> = {
 
 export const CATEGORY_KEYS = Object.keys(CATEGORIES);
 
+/**
+ * Categories users pick as interests. "Family" is deliberately excluded:
+ * it's a who-you're-with axis (see EXPERIENCE_GROUPS' family options), not a
+ * what-you-like axis. Events may still carry category 'family' from scraping —
+ * matching happens via experience groups.
+ */
+export const INTEREST_CATEGORIES: Record<string, CategoryDefinition> = Object.fromEntries(
+  Object.entries(CATEGORIES).filter(([key]) => key !== 'family')
+);
+
 export interface ExperienceGroup {
   id: string;
   label: string;
