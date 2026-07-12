@@ -97,18 +97,18 @@ export default function SettingsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <p className="text-gray-500">Loading...</p>
+      <div className="min-h-screen flex items-center justify-center bg-paper">
+        <p className="text-ink-soft">Loading...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b border-gray-200 px-4 py-4">
+    <div className="min-h-screen bg-paper">
+      <header className="bg-white border-b border-trail px-4 py-4">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
-          <Link href="/" className="text-xl font-bold text-gray-900">Scout Out</Link>
-          <Link href="/dashboard" className="text-sm text-gray-600 hover:text-gray-900">
+          <Link href="/" className="text-xl font-bold text-pine-deep">Scout Out</Link>
+          <Link href="/dashboard" className="text-sm text-ink-soft hover:text-pine-deep">
             Back to Dashboard
           </Link>
         </div>
@@ -116,40 +116,40 @@ export default function SettingsPage() {
 
       <main className="px-4 py-8 md:py-12">
         <div className="max-w-3xl mx-auto space-y-6">
-          <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Settings</h1>
+          <h1 className="text-2xl md:text-3xl font-bold text-pine-deep">Settings</h1>
 
           {message && (
             <div className="p-3 bg-green-50 text-green-700 rounded-lg text-sm">{message}</div>
           )}
 
           {/* Account Info */}
-          <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Account</h2>
+          <div className="bg-white rounded-xl border border-trail p-4 md:p-6">
+            <h2 className="text-lg font-semibold text-pine-deep mb-4">Account</h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                <label className="block text-sm font-medium text-pine mb-1">Name</label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                  className="w-full px-4 py-2.5 border border-trail rounded-lg focus:ring-2 focus:ring-clay focus:border-transparent outline-none"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <label className="block text-sm font-medium text-pine mb-1">Email</label>
                 <input
                   type="email"
                   value={profile?.email || ''}
                   disabled
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg bg-gray-50 text-gray-500"
+                  className="w-full px-4 py-2.5 border border-trail rounded-lg bg-paper text-ink-soft"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Metro Area</label>
+                <label className="block text-sm font-medium text-pine mb-1">Metro Area</label>
                 <select
                   value={metro}
                   onChange={(e) => setMetro(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none bg-white"
+                  className="w-full px-4 py-2.5 border border-trail rounded-lg focus:ring-2 focus:ring-clay focus:border-transparent outline-none bg-white"
                 >
                   {METRO_AREAS.map((m) => (
                     <option key={m} value={m}>{m}</option>
@@ -160,8 +160,8 @@ export default function SettingsPage() {
           </div>
 
           {/* Interests */}
-          <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Interests</h2>
+          <div className="bg-white rounded-xl border border-trail p-4 md:p-6">
+            <h2 className="text-lg font-semibold text-pine-deep mb-4">Interests</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
               {Object.entries(CATEGORIES).map(([key, cat]) => {
                 const selected = categories.includes(key);
@@ -179,11 +179,11 @@ export default function SettingsPage() {
                       }
                     }}
                     className={`p-3 rounded-lg border-2 text-left transition-all text-sm ${
-                      selected ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-gray-300'
+                      selected ? 'border-pine bg-paper-deep' : 'border-trail hover:border-pine'
                     }`}
                   >
                     <span>{cat.icon}</span>
-                    <span className={`ml-1 font-medium ${selected ? 'text-blue-700' : 'text-gray-700'}`}>
+                    <span className={`ml-1 font-medium ${selected ? 'text-clay-deep' : 'text-pine'}`}>
                       {cat.label}
                     </span>
                   </button>
@@ -193,8 +193,8 @@ export default function SettingsPage() {
           </div>
 
           {/* Experience Groups */}
-          <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Going With</h2>
+          <div className="bg-white rounded-xl border border-trail p-4 md:p-6">
+            <h2 className="text-lg font-semibold text-pine-deep mb-4">Going With</h2>
             <div className="flex flex-wrap gap-2">
               {EXPERIENCE_GROUPS.map((group) => {
                 const selected = experienceGroups.includes(group.id);
@@ -210,8 +210,8 @@ export default function SettingsPage() {
                     }}
                     className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                       selected
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                        ? 'bg-clay text-white'
+                        : 'bg-paper-deep text-pine hover:bg-trail'
                     }`}
                   >
                     {group.label}
@@ -222,14 +222,14 @@ export default function SettingsPage() {
           </div>
 
           {/* Free Text */}
-          <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Extra Details</h2>
+          <div className="bg-white rounded-xl border border-trail p-4 md:p-6">
+            <h2 className="text-lg font-semibold text-pine-deep mb-4">Extra Details</h2>
             <textarea
               value={freeText}
               onChange={(e) => setFreeText(e.target.value)}
               rows={3}
               placeholder="Tell us more about what you love..."
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none resize-none"
+              className="w-full px-4 py-3 border border-trail rounded-lg focus:ring-2 focus:ring-clay focus:border-transparent outline-none resize-none"
             />
           </div>
 
@@ -237,20 +237,20 @@ export default function SettingsPage() {
           <button
             onClick={handleSave}
             disabled={saving}
-            className="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 disabled:opacity-50 transition-colors"
+            className="w-full py-3 bg-clay text-white rounded-lg font-semibold hover:bg-clay-deep disabled:opacity-50 transition-colors"
           >
             {saving ? 'Saving...' : 'Save Preferences'}
           </button>
 
           {/* Subscription Management */}
-          <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-2">Subscription</h2>
-            <p className="text-sm text-gray-600 mb-4">
+          <div className="bg-white rounded-xl border border-trail p-4 md:p-6">
+            <h2 className="text-lg font-semibold text-pine-deep mb-2">Subscription</h2>
+            <p className="text-sm text-ink-soft mb-4">
               Status: <span className="font-medium capitalize">{profile?.subscription_status?.replace('_', ' ')}</span>
             </p>
             <button
               onClick={handleManageSubscription}
-              className="px-6 py-2.5 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+              className="px-6 py-2.5 border border-trail rounded-lg text-sm font-medium text-pine hover:bg-paper transition-colors"
             >
               {profile?.stripe_customer_id ? 'Manage Subscription' : 'Subscribe Now'}
             </button>

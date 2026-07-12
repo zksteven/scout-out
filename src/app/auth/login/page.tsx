@@ -54,16 +54,16 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-paper px-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <Link href="/" className="text-2xl font-bold text-gray-900">
-            Scout Out
+          <Link href="/" className="display text-3xl text-pine tracking-[0.04em]">
+            Scout<span className="text-clay"> Out</span>
           </Link>
-          <p className="mt-2 text-gray-600">Welcome back</p>
+          <p className="mt-2 notes italic text-ink-soft">Welcome back, explorer.</p>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="bg-white rounded-xl shadow-sm border border-trail p-6">
           {message && (
             <div className="mb-4 p-3 bg-green-50 text-green-700 rounded-lg text-sm">
               {message}
@@ -78,7 +78,7 @@ export default function LoginPage() {
           {mode === 'magic_link' ? (
             <form onSubmit={handleMagicLink} className="space-y-4">
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="email" className="block text-sm font-medium text-pine mb-1">
                   Email
                 </label>
                 <input
@@ -87,14 +87,14 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                  className="w-full px-3 py-2 border border-trail rounded-lg focus:ring-2 focus:ring-clay focus:border-transparent outline-none"
                   placeholder="you@example.com"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors"
+                className="w-full py-2.5 bg-clay text-white rounded-lg font-medium hover:bg-clay-deep disabled:opacity-50 transition-colors"
               >
                 {loading ? 'Sending...' : 'Send Magic Link'}
               </button>
@@ -102,7 +102,7 @@ export default function LoginPage() {
           ) : (
             <form onSubmit={handlePasswordLogin} className="space-y-4">
               <div>
-                <label htmlFor="email-pw" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="email-pw" className="block text-sm font-medium text-pine mb-1">
                   Email
                 </label>
                 <input
@@ -111,12 +111,12 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                  className="w-full px-3 py-2 border border-trail rounded-lg focus:ring-2 focus:ring-clay focus:border-transparent outline-none"
                   placeholder="you@example.com"
                 />
               </div>
               <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="password" className="block text-sm font-medium text-pine mb-1">
                   Password
                 </label>
                 <input
@@ -125,13 +125,13 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                  className="w-full px-3 py-2 border border-trail rounded-lg focus:ring-2 focus:ring-clay focus:border-transparent outline-none"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors"
+                className="w-full py-2.5 bg-clay text-white rounded-lg font-medium hover:bg-clay-deep disabled:opacity-50 transition-colors"
               >
                 {loading ? 'Signing in...' : 'Sign In'}
               </button>
@@ -141,16 +141,16 @@ export default function LoginPage() {
           <div className="mt-4 text-center">
             <button
               onClick={() => setMode(mode === 'magic_link' ? 'password' : 'magic_link')}
-              className="text-sm text-blue-600 hover:underline"
+              className="text-sm text-clay hover:underline"
             >
               {mode === 'magic_link' ? 'Use password instead' : 'Use magic link instead'}
             </button>
           </div>
         </div>
 
-        <p className="mt-6 text-center text-sm text-gray-600">
+        <p className="mt-6 text-center text-sm text-ink-soft">
           Don&apos;t have an account?{' '}
-          <Link href="/onboard" className="text-blue-600 hover:underline font-medium">
+          <Link href="/onboard" className="text-clay hover:underline font-medium">
             Sign up
           </Link>
         </p>

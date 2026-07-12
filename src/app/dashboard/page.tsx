@@ -30,7 +30,7 @@ export default async function DashboardPage() {
   if (!profile) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p>Profile not found. <Link href="/onboard" className="text-blue-600 underline">Complete onboarding</Link></p>
+        <p>Profile not found. <Link href="/onboard" className="text-clay underline">Complete onboarding</Link></p>
       </div>
     );
   }
@@ -43,14 +43,14 @@ export default async function DashboardPage() {
     : 0;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b border-gray-200 px-4 py-4">
+    <div className="min-h-screen bg-paper">
+      <header className="bg-white border-b border-trail px-4 py-4">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
-          <Link href="/" className="text-xl font-bold text-gray-900">Scout Out</Link>
+          <Link href="/" className="text-xl font-bold text-pine-deep">Scout Out</Link>
           <div className="flex items-center gap-4">
-            <Link href="/settings" className="text-sm text-gray-600 hover:text-gray-900">Settings</Link>
+            <Link href="/settings" className="text-sm text-ink-soft hover:text-pine-deep">Settings</Link>
             <form action="/auth/callback?redirect=/" method="get">
-              <button type="submit" className="text-sm text-gray-500 hover:text-gray-700">Log out</button>
+              <button type="submit" className="text-sm text-ink-soft hover:text-pine">Log out</button>
             </form>
           </div>
         </div>
@@ -60,7 +60,7 @@ export default async function DashboardPage() {
         <div className="max-w-3xl mx-auto space-y-6">
           {/* Greeting */}
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
+            <h1 className="text-2xl md:text-3xl font-bold text-pine-deep">
               Hey, {profile.name.split(' ')[0]}!
             </h1>
           </div>
@@ -70,19 +70,19 @@ export default async function DashboardPage() {
             profile.subscription_status === 'active'
               ? 'bg-green-50 border-green-200'
               : profile.subscription_status === 'free_trial'
-              ? 'bg-blue-50 border-blue-200'
+              ? 'bg-paper-deep border-marigold'
               : 'bg-yellow-50 border-yellow-200'
           }`}>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
-                <p className="font-semibold text-gray-900">
+                <p className="font-semibold text-pine-deep">
                   {profile.subscription_status === 'active' && 'Active Subscription'}
                   {profile.subscription_status === 'free_trial' && `Free Trial — ${trialDaysLeft} days left`}
                   {profile.subscription_status === 'past_due' && 'Payment Past Due'}
                   {profile.subscription_status === 'cancelled' && 'Subscription Cancelled'}
                   {profile.subscription_status === 'expired' && 'Subscription Expired'}
                 </p>
-                <p className="text-sm text-gray-600 mt-0.5">
+                <p className="text-sm text-ink-soft mt-0.5">
                   {profile.subscription_status === 'free_trial'
                     ? 'Upgrade anytime to keep your curated emails coming.'
                     : profile.subscription_status === 'active'
@@ -94,7 +94,7 @@ export default async function DashboardPage() {
               </div>
               <Link
                 href="/settings"
-                className="px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors text-center"
+                className="px-4 py-2 bg-white border border-trail rounded-lg text-sm font-medium text-pine hover:bg-paper transition-colors text-center"
               >
                 Manage Subscription
               </Link>
@@ -103,24 +103,24 @@ export default async function DashboardPage() {
 
           {/* Preferences Summary */}
           {preferences && (
-            <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-6">
+            <div className="bg-white rounded-xl border border-trail p-4 md:p-6">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-semibold text-gray-900">Your Preferences</h2>
-                <Link href="/settings" className="text-sm text-blue-600 hover:underline">Edit</Link>
+                <h2 className="text-lg font-semibold text-pine-deep">Your Preferences</h2>
+                <Link href="/settings" className="text-sm text-clay hover:underline">Edit</Link>
               </div>
               <div className="space-y-3">
                 <div>
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Interests</p>
+                  <p className="text-xs font-semibold text-ink-soft uppercase tracking-wide mb-1">Interests</p>
                   <div className="flex flex-wrap gap-1.5">
                     {preferences.categories.map((key: string) => (
-                      <span key={key} className="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">
+                      <span key={key} className="px-2.5 py-1 bg-paper-deep text-clay-deep rounded-full text-xs font-medium">
                         {CATEGORIES[key]?.icon} {CATEGORIES[key]?.label}
                       </span>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Going With</p>
+                  <p className="text-xs font-semibold text-ink-soft uppercase tracking-wide mb-1">Going With</p>
                   <div className="flex flex-wrap gap-1.5">
                     {preferences.experience_groups.map((id: string) => {
                       const group = EXPERIENCE_GROUPS.find((g) => g.id === id);
@@ -133,23 +133,23 @@ export default async function DashboardPage() {
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Location</p>
-                  <p className="text-sm text-gray-700">{profile.location_metro}</p>
+                  <p className="text-xs font-semibold text-ink-soft uppercase tracking-wide mb-1">Location</p>
+                  <p className="text-sm text-pine">{profile.location_metro}</p>
                 </div>
               </div>
             </div>
           )}
 
           {/* Past Emails */}
-          <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Past Emails</h2>
+          <div className="bg-white rounded-xl border border-trail p-4 md:p-6">
+            <h2 className="text-lg font-semibold text-pine-deep mb-4">Past Emails</h2>
             {emails && emails.length > 0 ? (
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-trail">
                 {emails.map((email) => (
                   <li key={email.id} className="py-3 flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-900">{email.subject_line}</p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-sm font-medium text-pine-deep">{email.subject_line}</p>
+                      <p className="text-xs text-ink-soft">
                         {new Date(email.sent_at).toLocaleDateString('en-US', {
                           weekday: 'short',
                           month: 'short',
@@ -164,7 +164,7 @@ export default async function DashboardPage() {
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-ink-soft">
                 No emails sent yet. Your first curated email is on its way!
               </p>
             )}

@@ -24,8 +24,8 @@ export default function ReviewStep({ data, onSubmit, onBack, loading, error }: P
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Looking good, {data.name.split(' ')[0]}!</h2>
-        <p className="mt-2 text-gray-600">Review your preferences before we create your account.</p>
+        <h2 className="display text-3xl md:text-4xl text-pine">Looking good, {data.name.split(' ')[0]}!</h2>
+        <p className="mt-2 text-ink-soft">One last look before your AI Scout starts reading the listings.</p>
       </div>
 
       {error && (
@@ -34,23 +34,23 @@ export default function ReviewStep({ data, onSubmit, onBack, loading, error }: P
 
       <div className="space-y-4">
         {/* Basic Info */}
-        <div className="bg-gray-50 rounded-xl p-4">
-          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Your Info</h3>
+        <div className="bg-paper rounded-xl p-4">
+          <h3 className="text-sm font-semibold text-ink-soft uppercase tracking-wide mb-2">Your Info</h3>
           <div className="space-y-1 text-sm">
-            <p><span className="text-gray-500">Name:</span> {data.name}</p>
-            <p><span className="text-gray-500">Email:</span> {data.email}</p>
-            <p><span className="text-gray-500">Location:</span> {data.location_metro}</p>
+            <p><span className="text-ink-soft">Name:</span> {data.name}</p>
+            <p><span className="text-ink-soft">Email:</span> {data.email}</p>
+            <p><span className="text-ink-soft">Location:</span> {data.location_metro}</p>
           </div>
         </div>
 
         {/* Categories */}
-        <div className="bg-gray-50 rounded-xl p-4">
-          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Interests</h3>
+        <div className="bg-paper rounded-xl p-4">
+          <h3 className="text-sm font-semibold text-ink-soft uppercase tracking-wide mb-2">Interests</h3>
           <div className="flex flex-wrap gap-2">
             {data.categories.map((key) => (
               <span
                 key={key}
-                className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium"
+                className="px-3 py-1 bg-marigold/30 text-clay-deep rounded-full text-sm font-medium"
               >
                 {CATEGORIES[key]?.icon} {CATEGORIES[key]?.label}
               </span>
@@ -60,7 +60,7 @@ export default function ReviewStep({ data, onSubmit, onBack, loading, error }: P
             <div className="mt-3 space-y-1">
               {Object.entries(data.subcategories).map(([catKey, subs]) =>
                 subs.length > 0 ? (
-                  <p key={catKey} className="text-sm text-gray-600">
+                  <p key={catKey} className="text-sm text-ink-soft">
                     <span className="font-medium">{CATEGORIES[catKey]?.label}:</span>{' '}
                     {subs.join(', ')}
                   </p>
@@ -71,8 +71,8 @@ export default function ReviewStep({ data, onSubmit, onBack, loading, error }: P
         </div>
 
         {/* Experience Groups */}
-        <div className="bg-gray-50 rounded-xl p-4">
-          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Going With</h3>
+        <div className="bg-paper rounded-xl p-4">
+          <h3 className="text-sm font-semibold text-ink-soft uppercase tracking-wide mb-2">Going With</h3>
           <div className="flex flex-wrap gap-2">
             {data.experience_groups.map((id) => {
               const group = EXPERIENCE_GROUPS.find((g) => g.id === id);
@@ -90,9 +90,9 @@ export default function ReviewStep({ data, onSubmit, onBack, loading, error }: P
 
         {/* Free text */}
         {data.free_text_preferences && (
-          <div className="bg-gray-50 rounded-xl p-4">
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Extra Details</h3>
-            <p className="text-sm text-gray-700">{data.free_text_preferences}</p>
+          <div className="bg-paper rounded-xl p-4">
+            <h3 className="text-sm font-semibold text-ink-soft uppercase tracking-wide mb-2">Extra Details</h3>
+            <p className="text-sm text-pine">{data.free_text_preferences}</p>
           </div>
         )}
       </div>
@@ -100,20 +100,20 @@ export default function ReviewStep({ data, onSubmit, onBack, loading, error }: P
       <div className="flex gap-3">
         <button
           onClick={onBack}
-          className="flex-1 py-3 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors"
+          className="flex-1 py-3 border border-trail text-pine rounded-lg font-semibold hover:bg-paper transition-colors"
         >
           Back
         </button>
         <button
           onClick={onSubmit}
           disabled={loading}
-          className="flex-1 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 disabled:opacity-50 transition-colors"
+          className="flex-1 py-3 bg-clay text-white rounded-lg font-semibold hover:bg-clay-deep disabled:opacity-50 transition-colors"
         >
           {loading ? 'Creating Account...' : 'Create Account'}
         </button>
       </div>
 
-      <p className="text-xs text-gray-500 text-center">
+      <p className="text-xs text-ink-soft text-center">
         By creating an account, you agree to receive weekly emails from Scout Out.
         14-day free trial, no credit card required.
       </p>
