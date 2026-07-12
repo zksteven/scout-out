@@ -10,16 +10,17 @@ interface TemplateData {
   issueNumber: number;
 }
 
-// Field Notes palette — email-safe inline styles only.
-const PAPER = '#F4EFE2';
-const PINE = '#2E3A2C';
-const MARIGOLD = '#E0A426';
-const CLAY = '#B5502A';
-const INK_SOFT = '#6B7160';
+// Field Notes palette — email-safe inline styles only. Shared with the
+// unsubscribe confirmation page so the identity has one source of truth.
+export const PAPER = '#F4EFE2';
+export const PINE = '#2E3A2C';
+export const MARIGOLD = '#E0A426';
+export const CLAY = '#B5502A';
+export const INK_SOFT = '#6B7160';
 const SERIF = "Georgia, 'Times New Roman', serif";
 const SANS = "Helvetica, Arial, sans-serif";
 
-function escapeHtml(value: string): string {
+export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')

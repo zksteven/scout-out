@@ -17,7 +17,9 @@ interface RunResult {
 /**
  * Weekly batch: curate and send Field Notes for every active member.
  * Cron-only (Vercel Cron invokes with GET; POST supported for operators).
- * Optional body/query: { dryRun: true } curates without sending.
+ * Idempotent per week: members already emailed in the past 3 days are
+ * skipped, so retries and overlapping runs don't double-send.
+ * Optional { dryRun: true } curates without sending.
  */
 async function runBatch(request: NextRequest, dryRun: boolean) {
   if (!isCronAuthorized(request)) {
@@ -37,32 +39,68 @@ async function runBatch(request: NextRequest, dryRun: boolean) {
     return NextResponse.json({ error: usersError.message }, { status: 500 });
   }
 
-  const today = new Date().toISOString().split('T')[0];
-  const results: RunResult[] = [];
+  const activeUsers = users ?? [];
+  const userIds = activeUsers.map((u) => u.id);
 
-  for (const user of users ?? []) {
-    try {
-      const { data: preferences } = await supabase
+  // Batch-fetch everything the loop needs: preferences, recent sends
+  // (idempotency), issue numbers — instead of 3 queries per member.
+  const [{ data: allPreferences }, { data: recentSends }, { data: allSends }] =
+    await Promise.all([
+      supabase
         .from('user_preferences')
         .select('*')
-        .eq('user_id', user.id)
-        .single<UserPreferences>();
+        .in('user_id', userIds)
+        .returns<UserPreferences[]>(),
+      supabase
+        .from('email_log')
+        .select('user_id')
+        .in('user_id', userIds)
+        .gte('sent_at', new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString()),
+      supabase.from('email_log').select('user_id').in('user_id', userIds),
+    ]);
 
+  const preferencesByUser = new Map((allPreferences ?? []).map((p) => [p.user_id, p]));
+  const recentlyEmailed = new Set((recentSends ?? []).map((r) => r.user_id));
+  const priorSendCounts = new Map<string, number>();
+  for (const row of allSends ?? []) {
+    priorSendCounts.set(row.user_id, (priorSendCounts.get(row.user_id) ?? 0) + 1);
+  }
+
+  // One events query per metro, not per member.
+  const today = new Date().toISOString().split('T')[0];
+  const eventsByMetro = new Map<string, Event[]>();
+  for (const metro of new Set(activeUsers.map((u) => u.location_metro))) {
+    const { data: events } = await supabase
+      .from('events')
+      .select('*')
+      .eq('metro_area', metro)
+      .gte('date', today)
+      .order('date', { ascending: true })
+      .limit(100)
+      .returns<Event[]>();
+    eventsByMetro.set(metro, events ?? []);
+  }
+
+  const results: RunResult[] = [];
+
+  for (const user of activeUsers) {
+    try {
+      if (!dryRun && recentlyEmailed.has(user.id)) {
+        results.push({ userId: user.id, email: user.email, status: 'skipped', detail: 'already emailed this week' });
+        continue;
+      }
+
+      const preferences = preferencesByUser.get(user.id);
       if (!preferences) {
         results.push({ userId: user.id, email: user.email, status: 'skipped', detail: 'no preferences' });
         continue;
       }
 
-      const { data: events } = await supabase
-        .from('events')
-        .select('*')
-        .eq('metro_area', user.location_metro)
-        .gte('date', today)
-        .order('date', { ascending: true })
-        .limit(100)
-        .returns<Event[]>();
-
-      const curation = await curateEventsForUser(user, preferences, events ?? []);
+      const curation = await curateEventsForUser(
+        user,
+        preferences,
+        eventsByMetro.get(user.location_metro) ?? []
+      );
 
       if (dryRun) {
         results.push({
@@ -74,7 +112,10 @@ async function runBatch(request: NextRequest, dryRun: boolean) {
         continue;
       }
 
-      const sent = await sendWeeklyEmailToUser(user, curation);
+      const sent = await sendWeeklyEmailToUser(user, curation, {
+        supabase,
+        issueNumber: (priorSendCounts.get(user.id) ?? 0) + 1,
+      });
       results.push({
         userId: user.id,
         email: user.email,

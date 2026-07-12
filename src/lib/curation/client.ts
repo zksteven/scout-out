@@ -5,7 +5,6 @@ import type { Event, UserPreferences, User } from '@/lib/supabase/types';
 export interface CuratedEvent extends Event {
   /** One-sentence, first-person AI Scout note on why this pick fits this user. */
   matchReason: string;
-  score: number;
 }
 
 export interface CurationResult {
@@ -33,9 +32,8 @@ const CURATION_TOOL: Anthropic.Tool = {
               description:
                 'One warm, specific sentence on why this member will like it. First person ("you"). Never invent firsthand experience.',
             },
-            score: { type: 'number', description: 'Fit 0-100' },
           },
-          required: ['event_id', 'match_reason', 'score'],
+          required: ['event_id', 'match_reason'],
         },
       },
       comingUp: {
@@ -46,9 +44,8 @@ const CURATION_TOOL: Anthropic.Tool = {
           properties: {
             event_id: { type: 'string' },
             match_reason: { type: 'string' },
-            score: { type: 'number' },
           },
-          required: ['event_id', 'match_reason', 'score'],
+          required: ['event_id', 'match_reason'],
         },
       },
     },
@@ -127,7 +124,6 @@ Select AT MOST 3 events for "thisWeekend" (within 4 days of today) and AT MOST 2
 - Only choose events that genuinely fit this member's interests and how they go out. A great event that doesn't fit them is a wrong answer.
 - Diversity beats repetition: avoid three picks from the same category unless the member only has one interest.
 - match_reason: one warm, specific sentence in first person addressed to the member ("you"). You are an AI — never claim firsthand experience ("I went", "I loved it"). Ground claims in the listing or attribute them ("the listing calls it...", "regulars rate...").
-- score: honest 0-100 fit.
 
 Submit via the submit_curation tool.`;
 
@@ -149,21 +145,22 @@ Submit via the submit_curation tool.`;
 
   const eventsById = new Map(eventsPool.map((e) => [e.id, e]));
   const parsed = toolUse.input as {
-    thisWeekend?: Array<{ event_id: string; match_reason: string; score: number }>;
-    comingUp?: Array<{ event_id: string; match_reason: string; score: number }>;
+    thisWeekend?: Array<{ event_id: string; match_reason: string }>;
+    comingUp?: Array<{ event_id: string; match_reason: string }>;
   };
 
+  // An event may appear only once across both lists, whatever the model says.
+  const seen = new Set<string>();
   const resolve = (
-    picks: Array<{ event_id: string; match_reason: string; score: number }> | undefined,
+    picks: Array<{ event_id: string; match_reason: string }> | undefined,
     cap: number
   ): CuratedEvent[] =>
     (picks ?? [])
-      .filter((p) => eventsById.has(p.event_id))
+      .filter((p) => eventsById.has(p.event_id) && !seen.has(p.event_id) && seen.add(p.event_id))
       .slice(0, cap)
       .map((p) => ({
         ...eventsById.get(p.event_id)!,
         matchReason: p.match_reason?.trim() || '',
-        score: typeof p.score === 'number' ? p.score : 0,
       }));
 
   return {

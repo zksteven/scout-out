@@ -28,7 +28,6 @@ const base = {
   scraped_at: null,
   created_at: '',
   metro_area: 'Minneapolis, MN',
-  score: 90,
 };
 
 const thisWeekendEvents: CuratedEvent[] = [

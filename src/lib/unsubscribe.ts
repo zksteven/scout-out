@@ -13,9 +13,11 @@ export function unsubscribeToken(userId: string): string {
 }
 
 export function verifyUnsubscribeToken(userId: string, token: string): boolean {
-  const expected = unsubscribeToken(userId);
-  if (token.length !== expected.length) return false;
-  return timingSafeEqual(Buffer.from(token, 'utf8'), Buffer.from(expected, 'utf8'));
+  const expected = Buffer.from(unsubscribeToken(userId), 'utf8');
+  const provided = Buffer.from(token, 'utf8');
+  // Byte lengths must match or timingSafeEqual throws.
+  if (provided.length !== expected.length) return false;
+  return timingSafeEqual(provided, expected);
 }
 
 export function unsubscribeUrl(userId: string): string {

@@ -40,13 +40,15 @@ export async function POST(request: NextRequest) {
         .select('*')
         .in('id', ids)
         .returns<Event[]>();
-      return (data ?? []).map((event) => ({ ...event, matchReason: '', score: 0 }));
+      return (data ?? []).map((event) => ({ ...event, matchReason: '' }));
     };
 
-    const sent = await sendWeeklyEmailToUser(user, {
-      thisWeekend: await fetchEvents(thisWeekendEventIds || []),
-      comingUp: await fetchEvents(comingUpEventIds || []),
-    });
+    const [thisWeekend, comingUp] = await Promise.all([
+      fetchEvents(thisWeekendEventIds || []),
+      fetchEvents(comingUpEventIds || []),
+    ]);
+
+    const sent = await sendWeeklyEmailToUser(user, { thisWeekend, comingUp }, { supabase });
 
     if (!sent) {
       return NextResponse.json({ success: false, skipped: 'no picks or user unsubscribed' });
