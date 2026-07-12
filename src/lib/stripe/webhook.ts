@@ -37,7 +37,12 @@ export async function handleWebhookEvent(event: Stripe.Event) {
       const subscription = event.data.object as Stripe.Subscription;
       const customerId = subscription.customer as string;
 
-      const status = subscription.status === 'active' ? 'active' : 'cancelled';
+      const status =
+        subscription.status === 'active' || subscription.status === 'trialing'
+          ? 'active'
+          : subscription.status === 'past_due'
+            ? 'past_due'
+            : 'cancelled';
 
       await supabase
         .from('users')

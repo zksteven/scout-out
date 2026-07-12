@@ -1,4 +1,4 @@
-export type SubscriptionStatus = 'free_trial' | 'active' | 'cancelled' | 'expired';
+export type SubscriptionStatus = 'free_trial' | 'active' | 'past_due' | 'cancelled' | 'expired';
 
 export type EngagementAction = 'open' | 'click';
 
@@ -10,6 +10,7 @@ export interface User {
   subscription_status: SubscriptionStatus;
   stripe_customer_id: string | null;
   trial_ends_at: string | null;
+  unsubscribed_at: string | null;
   created_at: string;
 }
 

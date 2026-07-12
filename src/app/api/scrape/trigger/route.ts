@@ -1,19 +1,45 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { scrapeMetroEvents } from '@/lib/firecrawl/client';
+import { isCronAuthorized } from '@/lib/cron-auth';
+import { scrapeMetroEvents, type ScrapeSummary } from '@/lib/firecrawl/client';
+import { EVENT_SOURCES } from '@/lib/constants/event-sources';
+
+export const maxDuration = 300;
+
+/**
+ * Scrape event sources. Cron-only. With no metroArea, scrapes every metro
+ * that has configured sources (Vercel Cron invokes with GET).
+ */
+async function runScrape(request: NextRequest, metroArea: string | null) {
+  if (!isCronAuthorized(request)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  const metros = metroArea ? [metroArea] : Object.keys(EVENT_SOURCES);
+  const summaries: ScrapeSummary[] = [];
+  const errors: Array<{ metroArea: string; error: string }> = [];
+
+  for (const metro of metros) {
+    try {
+      summaries.push(await scrapeMetroEvents({ metroArea: metro }));
+    } catch (err) {
+      errors.push({ metroArea: metro, error: err instanceof Error ? err.message : 'unknown' });
+    }
+  }
+
+  return NextResponse.json({ summaries, errors });
+}
+
+export async function GET(request: NextRequest) {
+  return runScrape(request, request.nextUrl.searchParams.get('metroArea'));
+}
 
 export async function POST(request: NextRequest) {
+  let metroArea: string | null = null;
   try {
-    const { metroArea } = await request.json();
-
-    if (!metroArea) {
-      return NextResponse.json({ error: 'metroArea is required' }, { status: 400 });
-    }
-
-    const events = await scrapeMetroEvents({ metroArea });
-
-    return NextResponse.json({ events, count: events.length });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'Scrape failed';
-    return NextResponse.json({ error: message }, { status: 500 });
+    const body = await request.json();
+    if (typeof body?.metroArea === 'string') metroArea = body.metroArea;
+  } catch {
+    // Empty body scrapes all configured metros.
   }
+  return runScrape(request, metroArea);
 }

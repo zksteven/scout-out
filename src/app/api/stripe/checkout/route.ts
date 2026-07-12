@@ -11,10 +11,21 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { priceId } = await request.json();
+    const { plan } = await request.json();
+
+    // Price IDs are server-side config, never client input.
+    const priceId =
+      plan === 'annual'
+        ? process.env.STRIPE_ANNUAL_PRICE_ID
+        : plan === 'monthly'
+          ? process.env.STRIPE_MONTHLY_PRICE_ID
+          : undefined;
 
     if (!priceId) {
-      return NextResponse.json({ error: 'Price ID is required' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'plan must be "monthly" or "annual"' },
+        { status: 400 }
+      );
     }
 
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
