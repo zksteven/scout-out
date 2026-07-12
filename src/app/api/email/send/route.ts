@@ -1,10 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { sendEmail } from '@/lib/mailgun/client';
-import { renderWeeklyEmail } from '@/lib/mailgun/template';
+import { isCronAuthorized } from '@/lib/cron-auth';
+import { sendWeeklyEmailToUser } from '@/lib/email/send-weekly';
 import type { User, Event } from '@/lib/supabase/types';
+import type { CuratedEvent } from '@/lib/curation/client';
 
+/**
+ * Operator endpoint: send a specific set of events to a specific member
+ * (e.g. a hand-curated test send). Requires CRON_SECRET.
+ */
 export async function POST(request: NextRequest) {
+  if (!isCronAuthorized(request)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     const { userId, thisWeekendEventIds, comingUpEventIds } = await request.json();
 
@@ -24,43 +33,28 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
-    // Fetch events
-    const { data: thisWeekendEvents } = await supabase
-      .from('events')
-      .select('*')
-      .in('id', thisWeekendEventIds || [])
-      .returns<Event[]>();
+    const fetchEvents = async (ids: string[]): Promise<CuratedEvent[]> => {
+      if (!ids.length) return [];
+      const { data } = await supabase
+        .from('events')
+        .select('*')
+        .in('id', ids)
+        .returns<Event[]>();
+      return (data ?? []).map((event) => ({ ...event, matchReason: '' }));
+    };
 
-    const { data: comingUpEvents } = await supabase
-      .from('events')
-      .select('*')
-      .in('id', comingUpEventIds || [])
-      .returns<Event[]>();
+    const [thisWeekend, comingUp] = await Promise.all([
+      fetchEvents(thisWeekendEventIds || []),
+      fetchEvents(comingUpEventIds || []),
+    ]);
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+    const sent = await sendWeeklyEmailToUser(user, { thisWeekend, comingUp }, { supabase });
 
-    const { subject, html } = renderWeeklyEmail({
-      user,
-      thisWeekendEvents: thisWeekendEvents || [],
-      comingUpEvents: comingUpEvents || [],
-      unsubscribeUrl: `${appUrl}/settings`,
-    });
+    if (!sent) {
+      return NextResponse.json({ success: false, skipped: 'no picks or user unsubscribed' });
+    }
 
-    await sendEmail({ to: user.email, subject, html });
-
-    // Log the email
-    const allEventIds = [
-      ...(thisWeekendEventIds || []),
-      ...(comingUpEventIds || []),
-    ];
-
-    await supabase.from('email_log').insert({
-      user_id: userId,
-      subject_line: subject,
-      events_included: allEventIds,
-    });
-
-    return NextResponse.json({ success: true, subject });
+    return NextResponse.json({ success: true, subject: sent.subject });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Failed to send email';
     return NextResponse.json({ error: message }, { status: 500 });

@@ -78,6 +78,7 @@ export default async function DashboardPage() {
                 <p className="font-semibold text-gray-900">
                   {profile.subscription_status === 'active' && 'Active Subscription'}
                   {profile.subscription_status === 'free_trial' && `Free Trial — ${trialDaysLeft} days left`}
+                  {profile.subscription_status === 'past_due' && 'Payment Past Due'}
                   {profile.subscription_status === 'cancelled' && 'Subscription Cancelled'}
                   {profile.subscription_status === 'expired' && 'Subscription Expired'}
                 </p>
@@ -86,6 +87,8 @@ export default async function DashboardPage() {
                     ? 'Upgrade anytime to keep your curated emails coming.'
                     : profile.subscription_status === 'active'
                     ? 'Your weekly emails are active.'
+                    : profile.subscription_status === 'past_due'
+                    ? 'Update your payment method to keep your weekly emails coming.'
                     : 'Resubscribe to get your curated emails back.'}
                 </p>
               </div>
