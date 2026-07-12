@@ -179,7 +179,7 @@ export default function SettingsPage() {
                       }
                     }}
                     className={`p-3 rounded-lg border-2 text-left transition-all text-sm ${
-                      selected ? 'border-pine bg-paper-deep' : 'border-trail hover:border-trail'
+                      selected ? 'border-pine bg-paper-deep' : 'border-trail hover:border-pine'
                     }`}
                   >
                     <span>{cat.icon}</span>
@@ -211,7 +211,7 @@ export default function SettingsPage() {
                     className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                       selected
                         ? 'bg-clay text-white'
-                        : 'bg-paper-deep text-pine hover:bg-paper-deep'
+                        : 'bg-paper-deep text-pine hover:bg-trail'
                     }`}
                   >
                     {group.label}

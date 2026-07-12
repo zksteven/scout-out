@@ -37,7 +37,7 @@ export default function ExperienceGroupsStep({ selected, onChange, onNext, onBac
               className={`w-full p-4 rounded-xl border-2 text-left transition-all ${
                 isSelected
                   ? 'border-pine bg-paper-deep'
-                  : 'border-trail hover:border-trail bg-white'
+                  : 'border-trail hover:border-pine bg-white'
               }`}
             >
               <p className={`font-semibold ${isSelected ? 'text-clay-deep' : 'text-pine-deep'}`}>
