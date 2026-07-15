@@ -36,7 +36,7 @@ export default function Home() {
               href="#waitlist"
               className="display px-4 py-2 bg-clay text-paper rounded-md text-sm tracking-[0.12em] hover:bg-clay-deep transition-colors"
             >
-              Get early access
+              Join the waitlist
             </a>
           </nav>
         </div>
@@ -53,7 +53,7 @@ export default function Home() {
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="display text-4xl md:text-5xl text-paper mb-4">Ready to get out more?</h2>
             <p className="notes text-paper/75 text-lg mb-8 leading-relaxed">
-              Join the waitlist and your AI Scout will write the moment your city opens.
+              Join the waitlist and Scout will write the moment your city opens.
             </p>
             <div className="flex justify-center">
               <WaitlistForm variant="dark" />

@@ -24,11 +24,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'),
   title: "Scout Out — Your city, freshly scouted",
   description:
-    "Every week our AI Scout reads every event listing in your city and sends you the few actually worth your evening. We scout the sources so you can get out.",
+    "Every week Scout reads every event listing in your city and sends you the few actually worth your evening, picked just for you. Scouted by AI.",
   // Twitter card fields are inherited from openGraph by Next.js.
   openGraph: {
     description:
-      "Every week our AI Scout reads every event listing in your city and sends you the few actually worth your evening.",
+      "Every week Scout reads every event listing in your city and sends you the few actually worth your evening. Scouted by AI.",
     siteName: "Scout Out",
     type: "website",
     locale: "en_US",

@@ -123,7 +123,7 @@ export function renderWeeklyEmail({
 
           <p style="margin: 8px 0 0 0; padding-top: 18px; border-top: 1px solid ${MARIGOLD}; font-family: ${SERIF}; font-style: italic; font-size: 15px; color: ${PINE};">
             Get out there,<br>
-            <span style="font-style: normal; font-weight: bold;">— your AI Scout</span>
+            <span style="font-style: normal; font-weight: bold;">— your Scout</span>
           </p>
         </td></tr>
 

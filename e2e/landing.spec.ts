@@ -5,14 +5,18 @@ test.describe('Landing Page', () => {
     await page.goto('/');
 
     // Verify hero content
-    await expect(page.getByRole('heading', { name: /know your city like a local legend/i })).toBeVisible();
-    await expect(page.getByText(/AI Scout reads every event listing/i)).toBeVisible();
+    await expect(page.getByRole('heading', { name: /get out this weekend, made easy/i })).toBeVisible();
+    await expect(page.getByText(/picked just for you/i)).toBeVisible();
 
-    // Waitlist form is present and accepts input
+    // Waitlist form starts with category selection, then reveals email step
+    await expect(page.getByText('What are you into?').first()).toBeVisible();
+    await page.getByRole('button', { name: 'Music' }).first().click();
+    await page.getByRole('button', { name: 'Continue' }).first().click();
+
     const email = page.locator('#waitlist-email-light');
     await expect(email).toBeVisible();
     await email.fill('playwright-test@example.com');
-    await expect(page.getByRole('button', { name: /start scouting/i }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: /join the waitlist/i }).first()).toBeVisible();
 
     const viewport = testInfo.project.name;
     await page.screenshot({

@@ -27,7 +27,7 @@ export default function PrivacyPage() {
           <ul className="list-disc pl-6 space-y-2">
             <li><strong>Account details</strong> — your name, email address, and metro area.</li>
             <li><strong>Preferences</strong> — the interests, group types, and free-text notes you give us during onboarding or in settings.</li>
-            <li><strong>Engagement</strong> — whether you open our emails and which events you click, so your AI Scout can learn what you actually like.</li>
+            <li><strong>Engagement</strong> — whether you open our emails and which events you click, so Scout can learn what you actually like.</li>
             <li><strong>Billing</strong> — if you subscribe, payment is processed by Stripe. We never see or store your card number.</li>
           </ul>
 

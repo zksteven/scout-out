@@ -1,16 +1,45 @@
 'use client';
 
 import { useState } from 'react';
-import { METRO_AREAS } from '@/lib/constants/categories';
+import { CATEGORIES, INTEREST_CATEGORIES, METRO_AREAS } from '@/lib/constants/categories';
 
 type Status = 'idle' | 'loading' | 'done' | 'already' | 'error';
+type Step = 'categories' | 'email';
 
 export default function WaitlistForm({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
+  const [step, setStep] = useState<Step>('categories');
+  const [categories, setCategories] = useState<string[]>([]);
+  const [subcategories, setSubcategories] = useState<Record<string, string[]>>({});
+  const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [metro, setMetro] = useState('');
   const [company, setCompany] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
+
+  const isDark = variant === 'dark';
+
+  function toggleCategory(key: string) {
+    const isSelected = categories.includes(key);
+    if (isSelected) {
+      setCategories(categories.filter((c) => c !== key));
+      const newSubs = { ...subcategories };
+      delete newSubs[key];
+      setSubcategories(newSubs);
+      setExpandedCategory(null);
+    } else {
+      setCategories([...categories, key]);
+      setExpandedCategory(key);
+    }
+  }
+
+  function toggleSubcategory(categoryKey: string, sub: string) {
+    const current = subcategories[categoryKey] || [];
+    const newSubs = current.includes(sub)
+      ? current.filter((s) => s !== sub)
+      : [...current, sub];
+    setSubcategories({ ...subcategories, [categoryKey]: newSubs });
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -20,7 +49,7 @@ export default function WaitlistForm({ variant = 'light' }: { variant?: 'light' 
       const res = await fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, metro: metro || null, company }),
+        body: JSON.stringify({ email, metro: metro || null, company, categories, subcategories }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -38,17 +67,96 @@ export default function WaitlistForm({ variant = 'light' }: { variant?: 'light' 
   if (status === 'done' || status === 'already') {
     return (
       <div
-        className={`notes text-lg italic ${variant === 'dark' ? 'text-paper' : 'text-pine'}`}
+        className={`notes text-lg italic ${isDark ? 'text-paper' : 'text-pine'}`}
         role="status"
       >
         {status === 'already'
-          ? 'You’re already on the list — your Scout hasn’t forgotten you.'
-          : 'You’re on the list. Your AI Scout will write when the trail opens.'}
+          ? 'You’re already on the list — Scout hasn’t forgotten you.'
+          : 'You’re on the list. Scout will write when the trail opens.'}
       </div>
     );
   }
 
-  const isDark = variant === 'dark';
+  if (step === 'categories') {
+    return (
+      <div className={`w-full max-w-xl rounded-md border-2 p-4 sm:p-5 ${isDark ? 'border-paper bg-pine-deep' : 'border-pine bg-white'}`}>
+        <p className={`text-sm font-semibold mb-3 ${isDark ? 'text-paper' : 'text-pine'}`}>
+          What are you into?
+        </p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {Object.entries(INTEREST_CATEGORIES).map(([key, cat]) => {
+            const isSelected = categories.includes(key);
+            const isExpanded = expandedCategory === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  if (isSelected && !isExpanded) {
+                    setExpandedCategory(key);
+                  } else if (isSelected && isExpanded) {
+                    setExpandedCategory(null);
+                  } else {
+                    toggleCategory(key);
+                  }
+                }}
+                className={`p-2.5 rounded-lg border-2 text-left transition-all ${
+                  isSelected
+                    ? 'border-clay bg-paper-deep'
+                    : isDark
+                      ? 'border-paper/30 hover:border-paper bg-transparent'
+                      : 'border-trail hover:border-pine bg-white'
+                }`}
+              >
+                <span className="text-lg">{cat.icon}</span>
+                <p className={`mt-0.5 font-medium text-xs ${isSelected ? 'text-clay-deep' : isDark ? 'text-paper' : 'text-pine-deep'}`}>
+                  {cat.label}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+
+        {expandedCategory && categories.includes(expandedCategory) && (
+          <div className={`mt-3 rounded-lg p-3 border ${isDark ? 'border-paper/30' : 'border-trail'}`}>
+            <p className={`text-xs font-medium mb-2 ${isDark ? 'text-paper/80' : 'text-pine'}`}>
+              What kind of {CATEGORIES[expandedCategory].label.toLowerCase()}?
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {CATEGORIES[expandedCategory].subcategories.map((sub) => {
+                const isSubSelected = subcategories[expandedCategory]?.includes(sub);
+                return (
+                  <button
+                    key={sub}
+                    type="button"
+                    onClick={() => toggleSubcategory(expandedCategory, sub)}
+                    className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${
+                      isSubSelected
+                        ? 'bg-clay text-white'
+                        : isDark
+                          ? 'bg-transparent border border-paper/30 text-paper hover:border-marigold'
+                          : 'bg-white border border-trail text-pine hover:border-marigold'
+                    }`}
+                  >
+                    {sub}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        <button
+          type="button"
+          disabled={categories.length === 0}
+          onClick={() => setStep('email')}
+          className="display mt-4 w-full py-3 bg-clay text-white rounded-md text-sm tracking-[0.14em] hover:bg-clay-deep disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        >
+          Continue
+        </button>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={submit} className="w-full max-w-xl">
@@ -101,14 +209,23 @@ export default function WaitlistForm({ variant = 'light' }: { variant?: 'light' 
           disabled={status === 'loading'}
           className="display bg-pine text-paper px-6 py-3 text-sm tracking-[0.14em] hover:bg-pine-deep transition-colors disabled:opacity-60"
         >
-          {status === 'loading' ? 'Adding you…' : 'Start scouting'}
+          {status === 'loading' ? 'Adding you…' : 'Join the waitlist'}
         </button>
       </div>
-      {status === 'error' && (
-        <p className={`mt-2 text-sm ${isDark ? 'text-marigold' : 'text-clay'}`} role="alert">
-          {error}
-        </p>
-      )}
+      <div className="mt-2 flex items-center justify-between">
+        <button
+          type="button"
+          onClick={() => setStep('categories')}
+          className={`text-xs font-semibold underline ${isDark ? 'text-paper/70 hover:text-paper' : 'text-ink-soft hover:text-pine'}`}
+        >
+          Back to interests
+        </button>
+        {status === 'error' && (
+          <p className={`text-sm ${isDark ? 'text-marigold' : 'text-clay'}`} role="alert">
+            {error}
+          </p>
+        )}
+      </div>
     </form>
   );
 }
