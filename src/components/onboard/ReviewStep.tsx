@@ -25,7 +25,7 @@ export default function ReviewStep({ data, onSubmit, onBack, loading, error }: P
     <div className="space-y-6">
       <div>
         <h2 className="display text-3xl md:text-4xl text-pine">Looking good, {data.name.split(' ')[0]}!</h2>
-        <p className="mt-2 text-ink-soft">One last look before your AI Scout starts reading the listings.</p>
+        <p className="mt-2 text-ink-soft">One last look before Scout starts reading the listings.</p>
       </div>
 
       {error && (

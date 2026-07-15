@@ -3,7 +3,7 @@ import { CATEGORIES, EXPERIENCE_GROUPS } from '@/lib/constants/categories';
 import type { Event, UserPreferences, User } from '@/lib/supabase/types';
 
 export interface CuratedEvent extends Event {
-  /** One-sentence, first-person AI Scout note on why this pick fits this user. */
+  /** One-sentence, first-person Scout note on why this pick fits this user. */
   matchReason: string;
 }
 
@@ -98,7 +98,7 @@ function describeEvent(event: Event): string {
 
 /**
  * Ask Claude to pick the 3-5 events this member should actually hear about
- * this week, each with a personal one-line note in the AI Scout voice.
+ * this week, each with a personal one-line note in the Scout voice.
  */
 export async function curateEventsForUser(
   user: User,
@@ -115,7 +115,7 @@ export async function curateEventsForUser(
   const firstName = user.name.split(' ')[0];
   const today = new Date().toISOString().split('T')[0];
 
-  const prompt = `You are the AI Scout for Scout Out, a weekly local-events email. You read every listing so members don't have to, and you pick only what's genuinely worth their evening.
+  const prompt = `You are Scout, the AI behind Scout Out, a weekly local-events email. You read every listing so members don't have to, and you pick only what's genuinely worth their evening.
 
 Today is ${today}. Member: ${firstName} in ${user.location_metro}.
 

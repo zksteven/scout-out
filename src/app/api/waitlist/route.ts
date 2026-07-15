@@ -1,8 +1,29 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { METRO_AREAS } from '@/lib/constants/categories';
+import { CATEGORIES, CATEGORY_KEYS, METRO_AREAS } from '@/lib/constants/categories';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function normalizeCategories(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((c): c is string => typeof c === 'string' && CATEGORY_KEYS.includes(c));
+}
+
+function normalizeSubcategories(
+  value: unknown,
+  categories: string[]
+): Record<string, string[]> {
+  if (!value || typeof value !== 'object') return {};
+  const result: Record<string, string[]> = {};
+  for (const key of categories) {
+    const subs = (value as Record<string, unknown>)[key];
+    if (!Array.isArray(subs)) continue;
+    const known = CATEGORIES[key]?.subcategories ?? [];
+    const filtered = subs.filter((s): s is string => typeof s === 'string' && known.includes(s));
+    if (filtered.length) result[key] = filtered;
+  }
+  return result;
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -10,7 +31,7 @@ export async function POST(request: NextRequest) {
     if (!body || typeof body !== 'object') {
       return NextResponse.json({ error: 'That email doesn’t look right — mind checking it?' }, { status: 400 });
     }
-    const { email, metro, company } = body;
+    const { email, metro, company, categories, subcategories } = body;
 
     // Honeypot: real users never fill this hidden field.
     if (company) {
@@ -22,6 +43,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'That email doesn’t look right — mind checking it?' }, { status: 400 });
     }
 
+    const normalizedCategories = normalizeCategories(categories);
+    if (normalizedCategories.length === 0) {
+      return NextResponse.json({ error: 'Pick at least one thing you’re into.' }, { status: 400 });
+    }
+    const normalizedSubcategories = normalizeSubcategories(subcategories, normalizedCategories);
+
     const normalizedMetro =
       typeof metro === 'string' && METRO_AREAS.includes(metro) ? metro : null;
 
@@ -29,6 +56,8 @@ export async function POST(request: NextRequest) {
     const { error } = await supabase.from('waitlist').insert({
       email: normalizedEmail,
       metro: normalizedMetro,
+      categories: normalizedCategories,
+      subcategories: normalizedSubcategories,
     });
 
     if (error) {

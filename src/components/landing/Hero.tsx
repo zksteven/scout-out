@@ -25,7 +25,7 @@ export default function Hero() {
         </span>
 
         <h1 className="display text-5xl md:text-6xl lg:text-7xl text-pine mt-6 mb-5">
-          Know your city like a <span className="text-clay">local legend</span>
+          Get out this weekend, <span className="text-clay">made easy</span>
         </h1>
 
         <div className="flex items-center gap-3 max-w-xs mx-auto mb-6" aria-hidden="true">
@@ -35,9 +35,10 @@ export default function Hero() {
         </div>
 
         <p className="notes text-lg md:text-xl text-pine/80 max-w-2xl mx-auto leading-relaxed mb-9">
-          Every week our AI Scout reads every event listing in Minneapolis, keeps
-          the few actually worth your evening — and sends you the field notes.
-          We scout the sources so you can get out.
+          Tell Scout what you&apos;re into, and every week you&apos;ll get a
+          handful of options picked just for you — not a generic events list.
+          Scout reads every listing in Minneapolis so you don&apos;t have to,
+          and sends only what fits your taste.
         </p>
 
         <div className="flex justify-center mb-4">
@@ -89,7 +90,7 @@ export default function Hero() {
               </div>
               <p className="notes italic mt-5 pt-4 border-t border-trail">
                 Get out there,<br />
-                <span className="not-italic font-bold">— your AI Scout</span>
+                <span className="not-italic font-bold">— your Scout</span>
               </p>
             </div>
           </div>

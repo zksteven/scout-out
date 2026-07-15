@@ -9,7 +9,7 @@ const steps = [
     number: '2',
     title: 'The AI reads everything',
     description:
-      'Our AI Scout reads every listing from the sources locals trust — venues, parks, papers — and keeps only what fits your taste. No human could read it all. That’s the point.',
+      'Scout reads every listing from the sources locals trust — venues, parks, papers — and keeps only what fits your taste. It’s AI: no human could read it all. That’s the point.',
   },
   {
     number: '3',

@@ -57,7 +57,7 @@ export async function GET(request: NextRequest) {
 
   return page(
     'Stop the weekly Field Notes?',
-    'One click and your AI Scout stops writing. You can come back anytime.',
+    'One click and Scout stops writing. You can come back anytime.',
     { label: 'Unsubscribe me', uid, token, action: 'unsubscribe' }
   );
 }
@@ -89,7 +89,7 @@ export async function POST(request: NextRequest) {
   if (resubscribe) {
     return page(
       'Welcome back',
-      'You’re back on the list. Your AI Scout resumes with the next issue of Field Notes.'
+      'You’re back on the list. Scout resumes with the next issue of Field Notes.'
     );
   }
 

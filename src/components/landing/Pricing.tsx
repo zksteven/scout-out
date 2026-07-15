@@ -6,7 +6,7 @@ const plans = [
     description: 'The price of one bad ticket you didn’t buy.',
     features: [
       'Weekly field notes, picked for you',
-      'Your AI Scout learns from every click',
+      'Scout learns from every click',
       'Cancel anytime',
     ],
     highlighted: false,

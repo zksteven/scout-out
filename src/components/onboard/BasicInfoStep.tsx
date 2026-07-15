@@ -21,7 +21,7 @@ export default function BasicInfoStep({ data, onChange, onNext }: Props) {
     <div className="space-y-6">
       <div>
         <h2 className="display text-3xl md:text-4xl text-pine">Let&apos;s get to know you</h2>
-        <p className="mt-2 text-ink-soft">Your AI Scout uses this to know where to look — and what for.</p>
+        <p className="mt-2 text-ink-soft">Scout uses this to know where to look — and what for.</p>
       </div>
 
       <div className="space-y-4">
